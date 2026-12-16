@@ -1,0 +1,22 @@
+name: Deploy pages temp
+on:
+  push:
+    paths:
+      - '.github/workflows/deploy-pages-temp.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Move pages into place
+        run: git mv -f naira-home-upload.html index.html && mkdir -p booking && git mv -f booking-naira-upload.html booking/index.html
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Deploy homepage and separate booking page" || echo "No changes to commit"
+          git push
