@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="PixaBooth — software photobooth pro untuk Windows & Android. Cetak otomatis tanpa dialog printer, multi-event, galeri QR instan. Mulai Rp50.000, free trial 3 hari. Order via WhatsApp Naira Studio." />
+    <link rel="icon" href="data:," />
+    <title>Aplikasi Naira Studio — PixaBooth Software Photobooth</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --bg:#070a12;
+        --bg-soft:#0b0f1a;
+        --panel:#101623;
+        --panel-2:#131b2e;
+        --line:rgba(148,163,184,.16);
+        --text:#f1f5f9;
+        --muted:#9aa7bd;
+        --muted-2:#7c8aa3;
+        --orange:#ff8a1e;
+        --orange-2:#ffb020;
+        --orange-grad:linear-gradient(92deg,#ff7a00,#ffb020);
+        --teal:#10d9a3;
+        --teal-dark:#0a2e26;
+        --pink:#ff4d6d;
+        --wa:#25d366;
+        --wa-dark:#128c4a;
+        --radius:18px;
+        --bottom-pad:max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--text);
+        font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+        line-height:1.6;
+        padding-bottom:var(--bottom-pad);
+        overflow-x:hidden;
+      }
+      img{max-width:100%;display:block}
+      a{color:inherit}
+      .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+      /* ---------- Top bar ---------- */
+      .topbar{
+        position:sticky;top:0;z-index:50;
+        background:rgba(7,10,18,.88);
+        backdrop-filter:blur(12px);
+        border-bottom:1px solid var(--line);
+      }
+      .topbar-in{display:flex;align-items:center;gap:18px;padding:10px 0;flex-wrap:wrap}
+      .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+      .brand-logo{
+        width:46px;height:46px;border-radius:11px;flex:none;
+        object-fit:cover;background:#000;border:1px solid var(--line);
+      }
+      .brand-name{font-weight:800;font-size:17px;line-height:1.15}
+      .brand-sub{font-size:10px;letter-spacing:.14em;color:var(--orange-2);font-weight:700;text-transform:uppercase}
+      .navlinks{display:flex;gap:22px;flex-wrap:wrap}
+      .navlinks a{
+        text-decoration:none;font-size:14px;font-weight:600;color:#cbd5e1;
+        padding:10px 2px;min-height:44px;display:inline-flex;align-items:center;
+      }
+      .navlinks a:hover{color:#fff}
+      .navlinks a.teal{color:var(--teal)}
+      .top-cta{display:flex;gap:10px;flex-wrap:wrap}
+
+      /* ---------- Buttons ---------- */
+      .btn{
+        display:inline-flex;align-items:center;justify-content:center;gap:9px;
+        min-height:48px;padding:12px 22px;border-radius:13px;
+        font-weight:800;font-size:15px;text-decoration:none;border:1px solid transparent;
+        cursor:pointer;text-align:center;line-height:1.3;
+      }
+      .btn svg{flex:none}
+      .btn-orange{background:var(--orange-grad);color:#1a1206;box-shadow:0 10px 28px -10px rgba(255,138,30,.55)}
+      .btn-orange:hover{filter:brightness(1.07)}
+      .btn-wa{background:var(--wa);color:#06281a;box-shadow:0 10px 28px -10px rgba(37,211,102,.5)}
+      .btn-wa:hover{filter:brightness(1.06)}
+      .btn-teal{background:var(--teal);color:#04231b}
+      .btn-teal:hover{filter:brightness(1.06)}
+      .btn-ghost{background:rgba(16,22,35,.6);border-color:var(--line);color:#e2e8f0}
+      .btn-ghost:hover{border-color:rgba(148,163,184,.45)}
+      .btn-sm{min-height:44px;padding:9px 16px;font-size:13.5px;border-radius:11px}
+      .btn-block{width:100%}
+
+      /* ---------- Hero ---------- */
+      .hero{position:relative;padding:56px 0 30px;background:
+        radial-gradient(700px 380px at 85% -60px,rgba(255,138,30,.16),transparent 65%),
+        radial-gradient(640px 360px at 8% 0,rgba(16,217,163,.10),transparent 60%),
+        var(--bg);}
+      .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+      .pill{
+        display:inline-flex;align-items:center;gap:8px;
+        font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+        padding:7px 14px;border-radius:999px;border:1px solid;
+      }
+      .pill-pink{color:#ff8fa5;border-color:rgba(255,77,109,.4);background:rgba(255,77,109,.10)}
+      .pill-teal{color:var(--teal);border-color:rgba(16,217,163,.35);background:rgba(16,217,163,.08)}
+      h1{font-size:clamp(32px,5vw,52px);line-height:1.12;font-weight:800;margin:18px 0 14px;letter-spacing:-.01em}
+      h1 .price{color:var(--orange-2);white-space:nowrap}
+      .hero-sub{color:var(--muted);font-size:17px;margin:0 0 26px;max-width:34em}
+      .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+      .mini-prices{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px}
+      .mini-price{
+        border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel);
+        position:relative;
+      }
+      .mini-price.best{border-color:rgba(255,176,32,.55)}
+      .mini-price .mp-name{font-size:13px;font-weight:700;color:#cbd5e1}
+      .mini-price .mp-old{font-size:12.5px;color:var(--muted-2)}
+      .mini-price .mp-old s{margin-right:6px}
+      .save{color:#ff8fa5;font-weight:800;font-size:11px;letter-spacing:.04em}
+      .mini-price .mp-price{font-size:23px;font-weight:800;color:var(--orange-2);line-height:1.25}
+      .mini-price .mp-days{font-size:12.5px;color:var(--muted)}
+      .best-tag{
+        position:absolute;top:-10px;right:12px;background:var(--orange-2);color:#1a1206;
+        font-size:10px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:6px;
+      }
+      .scarcity{
+        display:flex;gap:12px;align-items:flex-start;
+        border:1px solid rgba(255,77,109,.45);background:rgba(255,77,109,.08);
+        border-radius:14px;padding:13px 16px;margin:0 0 22px;max-width:520px;
+      }
+      .scarcity .s-dot{
+        width:10px;height:10px;border-radius:50%;background:var(--pink);flex:none;margin-top:6px;
+        animation:pulse 1.6s ease-in-out infinite;
+      }
+      @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.8)}}
+      .scarcity p{margin:0;font-size:14px;color:#ffd7de;line-height:1.5}
+      .scarcity b{color:#fff}
+      .scarcity-center{margin:0 auto 30px;max-width:640px;text-align:left}
+      .hero-points{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px}
+      .hero-points li{display:flex;gap:10px;font-size:14.5px;color:#dbe4f0;align-items:flex-start}
+      .hero-points svg{margin-top:3px;flex:none}
+      .hero-fig{position:relative}
+      .hero-fig img{border-radius:22px;border:1px solid var(--line);width:100%;height:auto}
+      .hero-chip{
+        position:absolute;left:14px;bottom:14px;right:14px;
+        background:rgba(10,14,24,.88);backdrop-filter:blur(8px);
+        border:1px solid var(--line);border-radius:14px;padding:12px 16px;
+        display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+      }
+      .hero-chip b{font-size:14.5px}
+      .hero-chip span{font-size:13px;color:var(--muted)}
+      .hero-chip .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:none}
+
+      /* ---------- Stats ---------- */
+      .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:38px 0 6px}
+      .stat{border:1px solid var(--line);background:var(--panel);border-radius:var(--radius);padding:20px 18px;text-align:center}
+      .stat b{display:block;font-size:24px;font-weight:800;color:#fff;line-height:1.2}
+      .stat span{font-size:13.5px;color:var(--muted)}
+
+      /* ---------- Sections ---------- */
+      section{padding:64px 0 8px}
+      .kicker{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange-2);text-align:center;margin:0 0 10px}
+      .kicker.teal{color:var(--teal)}
+      h2{font-size:clamp(26px,3.6vw,38px);line-height:1.2;font-weight:800;text-align:center;margin:0 auto 12px;max-width:22em;letter-spacing:-.01em}
+      .sec-sub{text-align:center;color:var(--muted);max-width:44em;margin:0 auto 38px;font-size:16px}
+
+      .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      .feat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px}
+      .feat-ico{
+        width:46px;height:46px;border-radius:13px;background:var(--panel-2);
+        border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+      }
+      .feat h3{margin:0 0 8px;font-size:17px;line-height:1.35}
+      .feat p{margin:0;color:var(--muted);font-size:14.5px}
+      .feat .tag{
+        display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+        color:var(--teal);background:rgba(16,217,163,.1);border:1px solid rgba(16,217,163,.3);
+        padding:3px 9px;border-radius:6px;margin-bottom:12px;
+      }
+
+      .why-list{display:grid;gap:14px;max-width:820px;margin:0 auto}
+      .why{
+        display:flex;gap:16px;background:var(--panel);border:1px solid var(--line);
+        border-radius:var(--radius);padding:20px 22px;align-items:flex-start;
+      }
+      .why-ico{width:44px;height:44px;flex:none;border-radius:12px;background:rgba(255,138,30,.12);border:1px solid rgba(255,138,30,.3);display:flex;align-items:center;justify-content:center}
+      .why p{margin:0;font-size:15.5px;color:#dbe4f0}
+      .why b{color:#fff}
+
+      /* ---------- Download ---------- */
+      .dl-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:900px;margin:0 auto}
+      .dl{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px 26px;text-align:center}
+      .dl-ico{width:60px;height:60px;margin:0 auto 14px;border-radius:16px;background:var(--panel-2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+      .dl h3{margin:0 0 4px;font-size:20px}
+      .dl .dl-os{color:var(--orange-2);font-weight:700;font-size:13.5px;margin:0 0 10px}
+      .dl p{color:var(--muted);font-size:14.5px;margin:0 0 20px}
+
+      /* ---------- Pricing ---------- */
+      .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;align-items:stretch}
+      .plan{
+        background:var(--panel);border:1px solid var(--line);border-radius:20px;
+        padding:28px 24px;display:flex;flex-direction:column;position:relative;
+      }
+      .plan.pop{border-color:rgba(255,138,30,.55)}
+      .plan.best{border-color:rgba(255,176,32,.65);background:linear-gradient(180deg,rgba(255,176,32,.06),var(--panel) 55%)}
+      .plan-badge{
+        position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+        font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+        padding:5px 14px;border-radius:999px;white-space:nowrap;
+      }
+      .badge-pop{background:var(--orange-grad);color:#1a1206}
+      .badge-best{background:var(--orange-2);color:#1a1206}
+      .plan .p-kicker{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:2px 0 8px}
+      .plan h3{margin:0 0 6px;font-size:21px}
+      .plan .p-desc{color:var(--muted);font-size:14px;margin:0 0 18px}
+      .plan .p-old{font-size:14px;color:var(--muted-2)}
+      .plan .p-old s{margin-right:8px}
+      .plan .p-price{font-size:32px;font-weight:800;line-height:1.15;margin:2px 0 2px}
+      .plan .p-price small{font-size:15px;font-weight:600;color:var(--muted)}
+      .plan .p-per{font-size:13.5px;color:var(--muted);margin:0 0 18px}
+      .plan ul{list-style:none;margin:0 0 24px;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;flex:1}
+      .plan li{display:flex;gap:10px;font-size:14.5px;color:#dbe4f0;align-items:flex-start}
+      .plan li svg{margin-top:3px;flex:none}
+      .plan li.dim{color:var(--muted-2)}
+      .plan .aff-note{font-size:13px;color:var(--teal);font-weight:700;margin:-8px 0 18px}
+      .price-note{text-align:center;color:var(--muted);font-size:14.5px;margin:22px auto 0;max-width:46em}
+
+      /* ---------- Steps ---------- */
+      .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:980px;margin:0 auto}
+      .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px 22px}
+      .step-num{
+        width:38px;height:38px;border-radius:50%;background:var(--orange-grad);color:#1a1206;
+        font-weight:800;display:flex;align-items:center;justify-content:center;font-size:17px;margin-bottom:14px;
+      }
+      .step h3{margin:0 0 8px;font-size:17px}
+      .step p{margin:0;color:var(--muted);font-size:14.5px}
+
+      /* ---------- Affiliate ---------- */
+      .aff-panel{
+        background:linear-gradient(180deg,rgba(16,217,163,.07),var(--panel) 60%);
+        border:1px solid rgba(16,217,163,.35);border-radius:22px;padding:36px 30px;
+      }
+      .aff-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+      .aff-panel h2{text-align:left;margin:0 0 12px}
+      .aff-panel .lead{color:var(--muted);margin:0 0 20px;font-size:15.5px}
+      .aff-panel .lead b{color:#e2e8f0}
+      .aff-points{display:grid;gap:16px}
+      .aff-point h3{margin:0 0 5px;font-size:16px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+      .aff-point p{margin:0;color:var(--muted);font-size:14.5px}
+      .lock{
+        font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--teal);
+        border:1px solid rgba(16,217,163,.4);background:rgba(16,217,163,.08);
+        padding:2px 8px;border-radius:6px;text-transform:uppercase;
+      }
+      .sim{background:var(--bg-soft);border:1px solid var(--line);border-radius:16px;padding:20px 20px 8px}
+      .sim h3{margin:0 0 6px;font-size:16px}
+      .sim-row{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+      .sim-row:last-child{border-bottom:none}
+      .sim-row span{color:var(--muted)}
+      .sim-row b{color:var(--teal);white-space:nowrap}
+      .comm-box{margin-top:16px;background:var(--bg-soft);border:1px solid rgba(16,217,163,.3);border-radius:16px;padding:18px 20px}
+      .comm-row{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:14.5px;flex-wrap:wrap}
+      .comm-row span{color:var(--muted)}
+      .comm-row b{color:var(--teal)}
+      .comm-box .lock-note{font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+
+      /* ---------- FAQ ---------- */
+      .faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+      .faq details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 22px}
+      .faq summary{
+        cursor:pointer;font-weight:700;font-size:16px;padding:16px 0;min-height:44px;
+        display:flex;align-items:center;list-style:none;
+      }
+      .faq summary::-webkit-details-marker{display:none}
+      .faq summary::after{content:"+";margin-left:auto;font-size:22px;color:var(--orange-2);font-weight:800;padding-left:14px}
+      .faq details[open ] summary::after{content:"–"}
+      .faq details p{margin:0 0 18px;color:var(--muted);font-size:15px}
+
+      /* ---------- Final CTA / footer ---------- */
+      .final{
+        margin-top:64px;border-radius:22px;padding:44px 30px;text-align:center;
+        background:linear-gradient(120deg,#3a1c00,#7a3c00 55%,#a85e00);
+        border:1px solid rgba(255,176,32,.4);
+      }
+      .final h2{color:#fff;margin-bottom:10px}
+      .final p{color:#ffe3b3;margin:0 auto 26px;max-width:40em;font-size:16px}
+      footer{padding:44px 0 110px;color:var(--muted-2);font-size:13.5px}
+      footer .f-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--line);padding-top:24px}
+      footer a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+
+      /* ---------- Floating WA ---------- */
+      .wa-float{
+        position:fixed;right:16px;z-index:60;
+        bottom:calc(16px + var(--bottom-pad));
+        display:inline-flex;align-items:center;gap:10px;
+        background:var(--wa);color:#052e1b;font-weight:800;font-size:15px;
+        text-decoration:none;border-radius:999px;padding:13px 20px 13px 15px;min-height:52px;
+        box-shadow:0 14px 34px -8px rgba(37,211,102,.55);
+      }
+      .wa-float:hover{filter:brightness(1.06)}
+
+      @media (max-width:960px){
+        .hero-grid{grid-template-columns:1fr}
+        .feat-grid{grid-template-columns:1fr 1fr}
+        .price-grid{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+        .plan.pop,.plan.best{margin-top:12px}
+        .stats{grid-template-columns:1fr 1fr}
+        .aff-grid{grid-template-columns:1fr}
+        .steps{grid-template-columns:1fr}
+        .navlinks{display:none}
+      }
+      @media (max-width:600px){
+        .feat-grid{grid-template-columns:1fr}
+        .dl-grid{grid-template-columns:1fr}
+        .mini-prices{grid-template-columns:1fr 1fr}
+        .hero{padding-top:38px}
+        section{padding-top:50px}
+        .top-cta .btn-ghost{display:none}
+        .wa-float span{display:none}
+        .wa-float{padding:14px;border-radius:50%}
+      }
+      @media (prefers-reduced-motion:reduce){
+        html{scroll-behavior:auto}
+        .scarcity .s-dot{animation:none}
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- ======= TOP BAR ======= -->
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#atas" aria-label="PixaBooth via Naira Studio">
+          <img class="brand-logo" src="assets/pixabooth-logo.png" alt="Logo PixaBooth" width="640" height="640" />
+          <span>
+            <span class="brand-name">PixaBooth</span><br />
+            <span class="brand-sub">via Naira Studio</span>
+          </span>
+        </a>
+        <nav class="navlinks" aria-label="Navigasi">
+          <a href="#fitur">Fitur</a>
+          <a href="#harga">Harga &amp; Paket</a>
+          <a href="#download">Download</a>
+        </nav>
+        <div class="top-cta">
+          <a class="btn btn-ghost btn-sm" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20coba%20Free%20Trial%20PixaBooth%203%20hari.%20Mohon%20info%20cara%20aktivasi%20dan%20link%20download-nya." target="_blank" rel="noopener">Free Trial 3 Hari</a>
+          <a class="btn btn-orange btn-sm" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20langganan%20PixaBooth.%20Mohon%20info%20paket%20dan%20cara%20aktivasinya." target="_blank" rel="noopener">Langganan Pro →</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- ======= HERO ======= -->
+    <div class="hero" id="atas">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <span class="pill pill-pink">🔥 Flash Sale • Hemat 75%</span>
+            <h1>Software Photobooth Pro Komersial Mulai <span class="price">Rp 50.000</span></h1>
+            <p class="hero-sub">Bebas watermark, cetak otomatis tanpa dialog printer Windows, multi-event, dan QR galeri instan. Ini software yang kami pakai sendiri untuk operasional photobooth Naira Studio — sekarang bisa kamu pakai juga untuk booth kamu.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-wa" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20klaim%20diskon%2075%25%20PixaBooth.%20Mohon%20info%20paket%20dan%20cara%20aktivasinya." target="_blank" rel="noopener">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.16-8.11 2.16 0 4.2.84 5.73 2.38a8.06 8.06 0 0 1 2.37 5.73c0 4.47-3.65 8.12-8.1 8.12zm4.45-6.08c-.24-.12-1.45-.72-1.67-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.77.96-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.45-1.35-1.69-.14-.25-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.84-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.45-.59 1.65-1.18.2-.59.2-1.09.14-1.2-.06-.1-.22-.16-.46-.28z"/></svg>
+                Klaim Diskon 75% via WhatsApp
+              </a>
+              <a class="btn btn-ghost" href="#harga">Lihat Pilihan Paket &amp; Harga</a>
+            </div>
+            <div class="scarcity" role="note">
+              <span class="s-dot" aria-hidden="true"></span>
+              <p><b>Kuota promo terbatas: hanya untuk 5 orang per hari.</b> Harga promo ini bisa naik sewaktu-waktu tanpa pemberitahuan — amankan harga hari ini sebelum kuotanya habis.</p>
+            </div>
+            <div class="mini-prices">
+              <div class="mini-price">
+                <div class="mp-name">Paket 1 Bulan</div>
+                <div class="mp-old"><s>Rp 200rb</s><span class="save">HEMAT 75%</span></div>
+                <div class="mp-price">Rp 50.000</div>
+                <div class="mp-days">Masa aktif 30 hari</div>
+              </div>
+              <div class="mini-price best">
+                <span class="best-tag">BEST VALUE</span>
+                <div class="mp-name">Paket 3 Bulan</div>
+                <div class="mp-old"><s>Rp 600rb</s><span class="save">HEMAT 75%</span></div>
+                <div class="mp-price">Rp 150.000</div>
+                <div class="mp-days">Masa aktif 90 hari</div>
+              </div>
+            </div>
+            <ul class="hero-points">
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ff8a1e" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Silent Print Otomatis:</b> cetak langsung tanpa popup Windows</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ff8a1e" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Multi-Device:</b> Windows 10/11 &amp; Tablet Android</span></li>
+              <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#ff8a1e" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><span><b>Tanpa kartu kredit:</b> order &amp; aktivasi dibantu admin lewat WhatsApp</span></li>
+            </ul>
+          </div>
+          <figure class="hero-fig" style="margin:0">
+            <img src="assets/hero-photobooth.webp" alt="Booth photobooth dengan kamera, ring light, dan printer foto di acara pernikahan, tamu berfoto dan tertawa" width="1536" height="1152" />
+            <figcaption class="hero-chip">
+              <span class="dot" aria-hidden="true"></span>
+              <span><b>Dipakai Naira Studio setiap event.</b><br /><span>Dari layar pertama sampai hasil foto terkirim ke tamu.</span></span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>100%</b><span>Silent Print (bebas dialog)</span></div>
+          <div class="stat"><b>1 Detik</b><span>Galeri online QR sync</span></div>
+          <div class="stat"><b>Unlimited</b><span>Multi-acara &amp; event</span></div>
+          <div class="stat"><b>Semua</b><span>Printer DNP / Citizen / HiTi</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======= FITUR ======= -->
+    <section id="fitur">
+      <div class="wrap">
+        <p class="kicker">Fitur Profesional</p>
+        <h2>Semua Kebutuhan Bisnis Photobooth Dalam Satu Software</h2>
+        <p class="sec-sub">Tidak perlu lagi software ribet atau langganan mahal ratusan ribu per event. Satu aplikasi untuk kiosk, cetak, galeri, sampai pembayaran.</p>
+        <div class="feat-grid">
+          <article class="feat">
+            <span class="tag">Fitur Baru</span>
+            <div class="feat-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 15c1.2 1 2.6 1.5 4 1.5s2.8-.5 4-1.5M9 9.5h.01M15 9.5h.01" stroke-linecap="round"/></svg></div>
+            <h3>100% White-Label &amp; Brand Sendiri</h3>
+            <p>Ganti logo bawaan dengan logo &amp; nama studio kamu sendiri. Otomatis diterapkan di layar kiosk (welcome &amp; end screen), hasil cetak foto strip, dan watermark animasi GIF.</p>
+          </article>
+          <article class="feat">
+            <span class="tag">Anti-Macet</span>
+            <div class="feat-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg></div>
+            <h3>Operasi Penuh Tanpa Internet</h3>
+            <p>Venue tanpa sinyal? Tidak masalah. Kamera, countdown, cetak printer lokal, dan verifikasi voucher 100% bekerja offline. Sesi foto otomatis sinkron ke cloud begitu internet terhubung kembali.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8" aria-hidden="true"><path d="M7 18a4.5 4.5 0 1 1 .6-8.96A5.5 5.5 0 0 1 18.3 11 3.8 3.8 0 0 1 17.5 18H7z" stroke-linejoin="round"/><path d="M12 12v8M9.5 15.5L12 13l2.5 2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <h3>Auto-Backup Google Drive</h3>
+            <p>Hubungkan akun Google Drive hanya dengan 1-klik browser. Setiap jepretan foto dan lembar strip tamu otomatis ter-backup rapi ke folder Google Drive pribadi milik kamu atau klien.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8" aria-hidden="true"><path d="M5 3h14v18l-2.3-1.6L14.4 21l-2.4-1.6L9.6 21l-2.3-1.6L5 21V3z" stroke-linejoin="round"/><path d="M8.5 8h7M8.5 12h7" stroke-linecap="round"/></svg></div>
+            <h3>Lembar Voucher A4 Siap Cetak</h3>
+            <p>Generate kupon 4-digit dengan format cetak A4 presisi (21 kupon/lembar bergaris potong rapi). Kupon tersimpan permanen dan tervalidasi langsung di kiosk untuk photobooth tanpa kasir.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg></div>
+            <h3>Manajemen Multi-Acara Bebas</h3>
+            <p>Buat dan kelola puluhan acara berbeda — wedding, birthday, corporate. Setiap acara punya frame aktif, warna font kustom, harga, dan welcome screen live tersendiri.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5v-5z" stroke-linejoin="round"/></svg></div>
+            <h3>Live Boomerang GIF Engine</h3>
+            <p>Rekam gerakan tamu dalam format Boomerang GIF loop bolak-balik dengan badge live dan watermark brand otomatis, siap diunduh instan lewat scan QR Code.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke-linejoin="round"/><rect x="6" y="14" width="12" height="7"/></svg></div>
+            <h3>Hardware Silent Print Cepat</h3>
+            <p>Cetak foto strip 2x6 dan 4x6 langsung ke printer dye-sub (DNP DS-RX1, Citizen CY, Epson) tanpa perlu klik tombol dialog print Windows. Cepat dan bebas repot.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M3 17l5.5-4.5 4 3.5L17 12l4 3.5" stroke-linejoin="round"/></svg></div>
+            <h3>Custom Frame Canva &amp; Photoshop</h3>
+            <p>Desain frame transparan PNG di Canva atau Photoshop, lalu pasang langsung ke PixaBooth. Mendukung slot 1, 2, 3, dan 4 foto dengan rotasi dan crop yang presisi.</p>
+          </article>
+          <article class="feat">
+            <div class="feat-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="#ffb020" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21h.01M18 18h3v3h-3z"/></svg></div>
+            <h3>Gatekeeper QRIS &amp; Voucher</h3>
+            <p>Operasikan photobooth mandiri tanpa kasir dengan sistem pembayaran QRIS dinamis otomatis (DOKU Gateway) atau voucher 4-digit untuk kontrol akses sesi foto.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= KENAPA ======= -->
+    <section>
+      <div class="wrap">
+        <p class="kicker">Kenapa Memilih PixaBooth</p>
+        <h2>Dibuat Khusus Untuk Pemilik Bisnis &amp; Operator Photobooth</h2>
+        <p class="sec-sub">Tiga hal yang paling terasa bedanya di lapangan, dari pengalaman kami menjalankan booth di banyak acara.</p>
+        <div class="why-list">
+          <div class="why">
+            <div class="why-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff8a1e" stroke-width="1.9" aria-hidden="true"><path d="M5 12a10 10 0 0 1 14 0M8.5 15.5a5.5 5.5 0 0 1 7 0" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="#ff8a1e"/><path d="M3 3l18 18" stroke-linecap="round"/></svg></div>
+            <p><b>Tetap beroperasi penuh saat offline:</b> sesi foto, countdown, dan cetak printer tetap berjalan normal meski koneksi internet mati di lokasi venue.</p>
+          </div>
+          <div class="why">
+            <div class="why-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff8a1e" stroke-width="1.9" aria-hidden="true"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" stroke-linejoin="round"/><rect x="6" y="14" width="12" height="7"/></svg></div>
+            <p><b>Bebas pop-up Windows Print:</b> tamu tidak akan terganggu jendela dialog printer. Cetakan keluar otomatis begitu sesi selesai.</p>
+          </div>
+          <div class="why">
+            <div class="why-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ff8a1e" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke-linecap="round"/></svg></div>
+            <p><b>Multi-event dalam 1 perangkat:</b> pagi acara korporat, malam resepsi pernikahan — cukup ganti profil acara hanya dengan 1 klik.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= DOWNLOAD ======= -->
+    <section id="download">
+      <div class="wrap">
+        <p class="kicker">Download Center PixaBooth</p>
+        <h2>Unduh Aplikasi PixaBooth Sekarang</h2>
+        <p class="sec-sub">Mendukung laptop Windows 10/11 64-bit untuk printer DNP/Citizen/HiTi &amp; kamera DSLR, serta perangkat tablet Android kiosk untuk photobooth portable. Minta link download-nya lewat WhatsApp — sekalian kami bantu aktivasinya.</p>
+        <div class="dl-grid">
+          <article class="dl">
+            <div class="dl-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="#7dd3fc" aria-hidden="true"><path d="M3 5.5l8-1.1v7.1H3zM12 4.2L21 3v8.5h-9zM3 12.5h8v7.1L3 18.5zM12 12.5h9V21l-9-1.3z"/></svg></div>
+            <h3>PixaBooth Windows</h3>
+            <p class="dl-os">Windows 10 / 11 (64-bit)</p>
+            <p>Versi desktop lengkap dengan silent print, multi-event, kamera DSLR/mirrorless &amp; webcam.</p>
+            <a class="btn btn-wa btn-block" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20download%20PixaBooth%20untuk%20Windows.%20Mohon%20link%20download-nya." target="_blank" rel="noopener">Minta Link Download Windows</a>
+          </article>
+          <article class="dl">
+            <div class="dl-ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="#10d9a3" aria-hidden="true"><path d="M7.5 8.5h9A2.5 2.5 0 0 1 19 11v6.5a1.5 1.5 0 0 1-3 0V14h-1v3.5a1.5 1.5 0 0 1-3 0V14h-.01V17.5a1.5 1.5 0 0 1-3 0V14H8v3.5a1.5 1.5 0 0 1-3 0V11a2.5 2.5 0 0 1 2.5-2.5zM6.6 3.9l1.1 1.9A5.4 5.4 0 0 1 12 5c1.6 0 3.1.3 4.3.8l1.1-1.9c.1-.2.5-.1.4.1l-1 2a6.9 6.9 0 0 1 1.7 2.3H5.5a6.9 6.9 0 0 1 1.7-2.3l-1-2c-.1-.2.3-.3.4-.1zM9.5 7h.01M14.5 7h.01" stroke="#10d9a3" stroke-width="1.4" stroke-linecap="round"/></svg></div>
+            <h3>PixaBooth Android APK</h3>
+            <p class="dl-os">Tablet &amp; Android Box Kiosk</p>
+            <p>Versi praktis untuk tablet booth portable, event wedding, dan box kiosk mandiri.</p>
+            <a class="btn btn-wa btn-block" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20download%20PixaBooth%20APK%20Android.%20Mohon%20link%20download-nya." target="_blank" rel="noopener">Minta Link Download APK Android</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= HARGA ======= -->
+    <section id="harga">
+      <div class="wrap">
+        <p class="kicker">Pilihan Paket Lisensi SaaS</p>
+        <h2>Harga Fleksibel, Bisnis Siap Cuan</h2>
+        <p class="sec-sub">Mulai uji coba gratis 3 hari tanpa risiko, atau pilih paket langganan 1 bulan &amp; 3 bulan untuk akses fitur komersial tanpa batas. Semua order lewat WhatsApp — dibantu admin sampai aplikasi jalan.</p>
+        <div class="scarcity scarcity-center" role="note">
+          <span class="s-dot" aria-hidden="true"></span>
+          <p><b>Harga promo khusus hanya untuk 5 orang per hari.</b> Setelah kuota hari ini penuh, harga kembali normal — dan harga promo bisa naik sewaktu-waktu. Siapa cepat, dia yang dapat harga termurah.</p>
+        </div>
+        <div class="price-grid">
+
+          <article class="plan">
+            <p class="p-kicker">Uji Coba Tanpa Risiko</p>
+            <h3>Free Trial 3 Hari</h3>
+            <p class="p-desc">Uji coba semua fitur photobooth langsung di perangkat kamu.</p>
+            <div class="p-price">Rp 0 <small>/ 3 hari</small></div>
+            <p class="p-per">Tanpa kartu kredit, aktivasi dibantu admin</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Akses penuh aplikasi kiosk Windows &amp; Android</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Unlimited sesi foto &amp; Boomerang GIF</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Galeri online instan QR Code Cloudflare R2</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Silent print otomatis (DNP / Citizen / HiTi)</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Mendukung kamera DSLR, mirrorless &amp; webcam</li>
+            </ul>
+            <a class="btn btn-teal btn-block" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20coba%20Free%20Trial%20PixaBooth%203%20hari.%20Mohon%20info%20cara%20aktivasi%20dan%20link%20download-nya." target="_blank" rel="noopener">Coba Gratis via WhatsApp</a>
+          </article>
+
+          <article class="plan pop">
+            <span class="plan-badge badge-pop">Paling Populer</span>
+            <p class="p-kicker">Diskon 75% • Fleksibel Bulanan</p>
+            <h3>Langganan 1 Bulan</h3>
+            <p class="p-desc">Pilihan tepat untuk vendor acara &amp; event pernikahan rutin.</p>
+            <div class="p-old"><s>Rp 200.000</s><span class="save">HEMAT 75%</span></div>
+            <div class="p-price">Rp 50.000 <small>/ bulan</small></div>
+            <p class="p-per">Masa aktif 30 hari penuh</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><b>Semua fitur trial termasuk</b></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><b>100% White-Label:</b>&nbsp;pasang logo &amp; brand studio sendiri</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><b>Operasional penuh offline</b>&nbsp;di lokasi venue</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Auto-backup Google Drive &amp; Cloud Gallery R2</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Multi-acara tanpa batas (unlimited events)</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Hardware silent print DNP / Citizen / HiTi</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Custom frame Canva &amp; Photoshop PNG</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Dukungan WhatsApp langsung dari tim teknis</li>
+            </ul>
+            <a class="btn btn-orange btn-block" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20langganan%20PixaBooth%20Paket%201%20Bulan%20(Rp50.000).%20Mohon%20info%20pembayaran%20dan%20aktivasinya." target="_blank" rel="noopener">Order Paket 1 Bulan via WA</a>
+          </article>
+
+          <article class="plan best">
+            <span class="plan-badge badge-best">Best Value • Hemat Rp 450.000</span>
+            <p class="p-kicker">Diskon 75% • Best Value</p>
+            <h3>Langganan 3 Bulan</h3>
+            <p class="p-desc">Paket komersial 3 bulan tanpa repot perpanjang setiap bulan.</p>
+            <div class="p-old"><s>Rp 600.000</s><span class="save">HEMAT 75%</span></div>
+            <div class="p-price">Rp 150.000 <small>/ 3 bulan</small></div>
+            <p class="p-per">Setara Rp 50.000 / bulan (masa aktif 90 hari penuh)</p>
+            <ul>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><b>Semua fitur paket 1 bulan termasuk</b></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg><b>Masa aktif 90 hari (3 bulan penuh)</b></li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Prioritas dukungan teknis WhatsApp</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Bebas ganti device / laptop kiosk</li>
+              <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Update otomatis fitur baru tanpa biaya tambahan</li>
+            </ul>
+            <a class="btn btn-orange btn-block" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20langganan%20PixaBooth%20Paket%203%20Bulan%20(Rp150.000).%20Mohon%20info%20pembayaran%20dan%20aktivasinya." target="_blank" rel="noopener">Order Paket 3 Bulan via WA</a>
+          </article>
+        </div>
+        <p class="price-note">Harga di atas adalah harga promo yang bisa berubah / naik sewaktu-waktu, dan kuota promo dibatasi 5 orang per hari. Belum yakin paket mana yang cocok? <a href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20konsultasi%20dulu%20sebelum%20langganan%20PixaBooth." target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">Chat admin dulu</a> — ceritakan perangkat &amp; kebutuhan event kamu, kami bantu pilihkan.</p>
+      </div>
+    </section>
+
+
+    <section id="paket-usaha">
+      <div class="wrap">
+        <p class="kicker">Paket Usaha Photobooth</p>
+        <h2>Mau Langsung Punya Unit Photobooth Sendiri?</h2>
+        <p class="sec-sub">Isi paket jelas dan langsung siap dipakai. Tersedia pilihan premium dan ekonomis, lisensi PixaBooth sudah termasuk.</p>
+        <div class="price-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));max-width:860px;margin:0 auto">
+          <article class="plan pop">
+            <span class="plan-badge badge-pop">Premium</span>
+            <p class="p-kicker">Paket Usaha 1</p>
+            <h3>Setup Premium</h3>
+            <div class="p-price">Rp25.000.000</div>
+            <p class="p-per">Siap untuk operasional kelas premium</p>
+            <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>PC</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Printer 6 warna</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Monitor</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Kamera</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Box model ATM</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Lisensi PixaBooth 1 tahun</li></ul>
+            <a class="btn btn-orange btn-block" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20konsultasi%20Paket%20Usaha%20Setup%20Premium%20(Rp25.000.000)." target="_blank" rel="noopener">Konsultasi Paket</a>
+          </article>
+          <article class="plan">
+            <p class="p-kicker">Paket Usaha 2</p>
+            <h3>Versi Ekonomis</h3>
+            <div class="p-price">Rp18.000.000</div>
+            <p class="p-per">Cocok untuk mulai usaha dengan modal lebih ringan</p>
+            <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>PC</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Printer 4 warna</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Monitor</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Kamera</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Box stand</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10d9a3" stroke-width="3" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>Lisensi PixaBooth 6 bulan</li></ul>
+            <a class="btn btn-teal btn-block" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20konsultasi%20Paket%20Usaha%20Versi%20Ekonomis%20(Rp18.000.000)." target="_blank" rel="noopener">Konsultasi Paket</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= CARA ORDER ======= -->
+    <section>
+      <div class="wrap">
+        <p class="kicker">Cara Order</p>
+        <h2>Tiga Langkah, Langsung Siap Pakai</h2>
+        <p class="sec-sub">Semua proses lewat WhatsApp, tanpa ribet daftar sana-sini.</p>
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <h3>Chat WhatsApp &amp; Pilih Paket</h3>
+            <p>Klik tombol WhatsApp di halaman ini, pilih Free Trial 3 hari, paket 1 bulan, atau 3 bulan. Boleh tanya-tanya dulu soal perangkat kamu.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <h3>Lakukan Pembayaran</h3>
+            <p>Admin mengirimkan info pembayaran lewat WhatsApp. Setelah pembayaran terkonfirmasi, akun &amp; lisensi kamu langsung disiapkan.</p>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <h3>Download &amp; Aktivasi</h3>
+            <p>Kamu menerima link download dan panduan aktivasi. Admin Naira Studio siap membantu sampai aplikasi jalan di booth kamu.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= FAQ ======= -->
+    <section>
+      <div class="wrap">
+        <p class="kicker">Sering Ditanyakan</p>
+        <h2>Pertanyaan Seputar PixaBooth</h2>
+        <p class="sec-sub">Tidak menemukan jawabanmu? Langsung tanya admin lewat WhatsApp.</p>
+        <div class="faq">
+          <details>
+            <summary>Apakah bisa coba dulu sebelum bayar?</summary>
+            <p>Bisa. Ada Free Trial 3 hari dengan akses penuh ke aplikasi kiosk Windows &amp; Android, tanpa kartu kredit. Chat WhatsApp admin Naira Studio, nanti dibantu aktivasi trial dan link download-nya.</p>
+          </details>
+          <details>
+            <summary>Perangkat apa saja yang didukung?</summary>
+            <p>Versi Windows berjalan di Windows 10/11 64-bit dengan kamera DSLR, mirrorless, atau webcam. Versi Android untuk tablet dan Android Box kiosk. Printer yang didukung antara lain DNP DS-RX1, Citizen CY, HiTi, dan Epson dye-sub.</p>
+          </details>
+          <details>
+            <summary>Kalau di venue tidak ada internet, apakah tetap bisa jalan?</summary>
+            <p>Tetap bisa. Kamera, countdown, cetak printer lokal, dan verifikasi voucher bekerja 100% offline. Begitu internet terhubung kembali, sesi foto otomatis sinkron ke cloud dan galeri online.</p>
+          </details>
+          <details>
+            <summary>Bagaimana cara order dan aktivasinya?</summary>
+            <p>Klik tombol WhatsApp di halaman ini dan pilih paketnya. Admin mengirim info pembayaran, lalu setelah terkonfirmasi kamu menerima akun, lisensi, dan link download. Admin siap membantu sampai aplikasi siap dipakai di event kamu.</p>
+          </details>
+          <details>
+            <summary>Bisakah pasang logo studio saya sendiri?</summary>
+            <p>Bisa — semua paket berbayar sudah 100% white-label. Logo dan nama studio kamu tampil di layar kiosk, hasil cetak foto strip, dan watermark GIF, menggantikan logo bawaan PixaBooth.</p>
+          </details>
+          <details>
+            <summary>Bisakah ganti laptop atau device di tengah langganan?</summary>
+            <p>Untuk paket 3 bulan, kamu bebas ganti device/laptop kiosk selama masa aktif. Untuk kebutuhan lain, tanyakan dulu ke admin lewat WhatsApp agar dibantu prosesnya.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======= FINAL CTA ======= -->
+    <div class="wrap">
+      <div class="final">
+        <h2>Siap Bikin Booth Kamu Naik Kelas?</h2>
+        <p>Mulai dari Rp 50.000 saja — atau coba gratis 3 hari dulu. Ingat, harga promo ini khusus untuk 5 orang per hari dan bisa naik sewaktu-waktu. Chat admin sekarang, dibantu dari aktivasi sampai booth siap jalan di event pertamamu.</p>
+        <a class="btn btn-wa" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20langganan%20PixaBooth.%20Mohon%20info%20paket%20dan%20cara%20aktivasinya." target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.16-8.11 2.16 0 4.2.84 5.73 2.38a8.06 8.06 0 0 1 2.37 5.73c0 4.47-3.65 8.12-8.1 8.12zm4.45-6.08c-.24-.12-1.45-.72-1.67-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.77.96-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.45-1.35-1.69-.14-.25-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.84-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.45-.59 1.65-1.18.2-.59.2-1.09.14-1.2-.06-.1-.22-.16-.46-.28z"/></svg>
+          Chat WhatsApp Admin Naira Studio
+        </a>
+      </div>
+    </div>
+
+    <footer>
+      <div class="wrap f-in">
+        <span>© <span id="yr">2026</span> Naira Studio — software photobooth PixaBooth. Produk &amp; lisensi oleh PixaBooth Studio.</span>
+        <span>
+          <a href="https://www.pixabooth.web.id/" target="_blank" rel="noopener">Website resmi PixaBooth</a> •
+          <a href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20aplikasi%20PixaBooth." target="_blank" rel="noopener">WhatsApp 0857-8156-9910</a>
+        </span>
+      </div>
+    </footer>
+
+    <!-- ======= FLOATING WA ======= -->
+    <a class="wa-float" href="https://wa.me/6285781569910?text=Halo%20Naira%20Studio%2C%20saya%20mau%20tanya-tanya%20dulu%20soal%20aplikasi%20PixaBooth." target="_blank" rel="noopener" aria-label="Chat WhatsApp admin Naira Studio">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91 0-2.65-1.03-5.14-2.9-7.01A9.83 9.83 0 0 0 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.08 8.08 0 0 1-1.24-4.28c0-4.47 3.64-8.11 8.16-8.11 2.16 0 4.2.84 5.73 2.38a8.06 8.06 0 0 1 2.37 5.73c0 4.47-3.65 8.12-8.1 8.12zm4.45-6.08c-.24-.12-1.45-.72-1.67-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.77.96-.14.16-.29.18-.53.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.45-1.35-1.69-.14-.25-.02-.38.11-.5.11-.11.24-.29.37-.43.12-.15.16-.25.24-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.32-.75-1.84-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.45-.59 1.65-1.18.2-.59.2-1.09.14-1.2-.06-.1-.22-.16-.46-.28z"/></svg>
+      <span>Chat Admin</span>
+    </a>
+
+    <script>
+      document.getElementById('yr').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
